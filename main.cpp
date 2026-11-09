@@ -13,6 +13,12 @@ using namespace std;
 static const auto LIBRARY = new Library();
 static bool should_exit = false;
 
+/**
+ * Uses std::cin to request input from user.
+ *
+ * @param prompt Text to be displayed upon requesting input
+ * @return user input
+ */
 static string request_input(const string& prompt = "Enter a command: ") {
     string input;
     cout << prompt;
@@ -21,6 +27,9 @@ static string request_input(const string& prompt = "Enter a command: ") {
     return input;
 }
 
+/**
+ * Maps command words to their associated functions
+ */
 static const map<string, function<void(string)>> COMMANDS {
     {"ADD", [](const string &s) {
         cout << s << endl;
@@ -40,6 +49,13 @@ static const map<string, function<void(string)>> COMMANDS {
     }}
 };
 
+/**
+ * Runs a command based on passed in input. The first word in input selects the command,
+ * every part of user input after the command word is passed in as an argument to the command.
+ *
+ * @param input user input
+ * @return true if a command is executed, false if otherwise
+ */
 static bool run_command(const string & input) {
     const int space_idx = input.find(' ');
 
