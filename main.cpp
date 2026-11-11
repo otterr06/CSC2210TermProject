@@ -4,6 +4,7 @@
 
 #include <functional>
 #include <iostream>
+#include <limits>
 #include <string>
 #include <map>
 
@@ -72,9 +73,9 @@ static const map<string, function<void()>> COMMANDS {
         const int id = request_input<int>("Enter an id or title: ");
         string input;
         cout << "searching..." << endl;
-        if (cin) {
+        if (cin.good()) {
             LIBRARY->searchById(id);
-            input = id;
+            input = to_string(id);
         } else {
             cin.clear();
             cin >> input;
@@ -85,9 +86,13 @@ static const map<string, function<void()>> COMMANDS {
 
     {"REMOVE", [] {
         int id{};
-        while (cin.fail() && !cin.eof()) {
+        id = request_input<int>("Enter an id: ");
+        while (cin.fail()) {
+            cout << "invalid id" << endl;
+            cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n');
             id = request_input<int>("Enter an id: ");
         }
+
         cout << "removing..." << endl;
         LIBRARY->deleteItem(id);
         cout << "Library item " << id << " removed" << endl;
