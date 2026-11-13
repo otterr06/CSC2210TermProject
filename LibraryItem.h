@@ -6,17 +6,28 @@
 #define CSC2210TERMPROJECT_LIBRARYITEM_H
 #include <string>
 
+using namespace std;
 
 class LibraryItem {
     int id;
-    std::string title;
+    string title;
     int year;
 public:
+    // Destructor and Constructor
+    ~LibraryItem(); // DONE
+    LibraryItem(int id, string& title, int year); // DONE
+
+    // General Methods
     virtual void displayInfo();
+
+    // Accessor methods
     int getId();
-    std::string getTitle();
-    ~LibraryItem();
+    string getTitle();
+    int getYear();
+
+    // No mutator methods for now
 };
 
 
 #endif //CSC2210TERMPROJECT_LIBRARYITEM_H
+
