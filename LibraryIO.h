@@ -23,10 +23,21 @@ public:
      */
     void start();
 private:
-    // flag describes whether or not the input loop should continue
+    /**
+     * whether or not the input loop should continue
+     */
     bool should_exit {false};
-    // contains a mapping of command-words to the command's behavior
+
+    /**
+     * The library being accessed in the IO loop
+     */
+    Library *library_;
+
+    /**
+     * contains a mapping of valid command-words to the command's behavior
+     */
     const map<string, function<void()>> commands_;
+
 
     /**
      * Uses std::cin to request input from user.
@@ -36,13 +47,27 @@ private:
      */
     template<typename T>
     static T request_input(const string& prompt = "Enter a command: ");
+    /**
+     * Repeatedly requests an id from the user until a valid int is entered.
+     * @return an id from user input
+     */
+    static int request_id();
+    /**
+     * Checks if a user input is valid
+     *
+     * @param input user input to be checked
+     * @param valid an array of valid inputs
+     * @param n_valid the number of valid inputs
+     * @return whether the input is valid
+     */
+    template<typename T>
+    static bool check_input(T input, const T valid[], int n_valid);
 
     /**
      * generates a map of commands
-     * @param library the library to be affected by the commands
      * @return the map of commands
      */
-    map<string, function<void()>> generateCommands(Library *library);
+    map<string, function<void()>> generateCommands();
 
     /**
      * Runs a command based on passed in input. The first word in input selects the command,
@@ -51,7 +76,32 @@ private:
      * @param input user input
      * @return true if a command is executed, false if otherwise
      */
-    bool run_command(const string & input);
+    bool run_command(const string & input) const;
+
+    /**
+     * Add an item to the library
+     */
+    void add();
+
+    /**
+     * Display all items in the library
+     */
+    void display() const;
+
+    /**
+     * Search for and display an item in the library
+     */
+    void search() const;
+
+    /**
+     * Remove an item from the library
+     */
+    void remove() const;
+
+    /**
+     * Exit the IO loop
+     */
+    void exit();
 };
 
 #endif //CSC2210TERMPROJECT_LIBRARYIO_H
