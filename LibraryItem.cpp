@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <ostream>
+#include <stdexcept>
 
 #include "LibraryItem.h"
 
@@ -14,10 +15,18 @@ using namespace std;
  * @param id id of the library item as a number
  * @param title title of the library item as a string
  * @param year year the library item was copyrighted
- * TODO: Add validation to the fields, such as making it so IDs can't have leading zeros.
  */
 LibraryItem::LibraryItem(int id, string& title, int year)
     : id(id), title(title), year(year) {
+    if (id <= 0) {
+        throw invalid_argument("ID must be positive.");
+    }
+    if (title.empty()) {
+        throw invalid_argument("Title cannot be empty.");
+    }
+    if (year < 0) {
+        throw invalid_argument("Year cannot be negative.");
+    }
 }
 
 /**
