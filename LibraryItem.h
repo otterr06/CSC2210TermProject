@@ -1,5 +1,6 @@
 //
-// Created by zimmerh on 11/3/2026.
+// Generic Library Item Header File
+// Rylan Otter
 //
 
 #ifndef CSC2210TERMPROJECT_LIBRARYITEM_H
@@ -14,7 +15,7 @@ class LibraryItem {
     int year;
 public:
     // Destructor and Constructor
-    ~LibraryItem(); // DONE
+    virtual ~LibraryItem(); // DONE
     LibraryItem(int id, string& title, int year); // DONE
 
     // General Methods

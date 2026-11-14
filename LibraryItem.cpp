@@ -1,9 +1,10 @@
+
 //
-// Created by zimmerh on 11/3/2026.
+// Generic Library Item Class
+// Rylan Otter
 //
 
 #include <iostream>
-#include <ostream>
 #include <stdexcept>
 
 #include "LibraryItem.h"
@@ -11,10 +12,12 @@
 using namespace std;
 
 /**
- * Constructs a new generic library item object
+ * Constructs a new generic library item object.
  * @param id id of the library item as a number
  * @param title title of the library item as a string
  * @param year year the library item was copyrighted
+ * @throws invalid_argument if ID and/or year are not positive,
+ *         or title is empty
  */
 LibraryItem::LibraryItem(int id, string& title, int year)
     : id(id), title(title), year(year) {
@@ -24,22 +27,18 @@ LibraryItem::LibraryItem(int id, string& title, int year)
     if (title.empty()) {
         throw invalid_argument("Title cannot be empty.");
     }
-    if (year < 0) {
-        throw invalid_argument("Year cannot be negative.");
+    if (year <= 0) {
+        throw invalid_argument("Year must be positive.");
     }
 }
 
 /**
- * Destroys a library item, deleting the attributes one-by-one.
+ * Destroys a LibraryItem object.
  */
-LibraryItem::~LibraryItem() {
-    delete &year;
-    delete &title;
-    delete &id;
-}
+LibraryItem::~LibraryItem() = default;
 
 /**
- *
+ * Returns the ID of the library item.
  * @return the ID of the library item as an integer
  */
 int LibraryItem::getId() {
@@ -47,7 +46,7 @@ int LibraryItem::getId() {
 }
 
 /**
- *
+ * Returns the title of the library item.
  * @return the title of the library item as a string
  */
 string LibraryItem::getTitle() {
@@ -55,7 +54,7 @@ string LibraryItem::getTitle() {
 }
 
 /**
- *
+ * Returns the year of the library item.
  * @return the year in which the library item was copyrighted
  */
 int LibraryItem::getYear() {
