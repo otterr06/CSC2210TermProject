@@ -24,7 +24,7 @@ public:
      * @throws invalid_argument if ID/year/pages/duration is not positive,
      *         or title/author/narrator is empty
      */
-    Audiobook(int id, const std::string &title, int year, const std::string &author, int pages, int duration,
+    Audiobook(int id, std::string &title, int year, std::string &author, int pages, int duration,
               const std::string &narrator);
 
     void displayInfo() override;

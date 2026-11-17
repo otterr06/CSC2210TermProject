@@ -7,7 +7,7 @@
 LibraryIO::LibraryIO(Library *library) : library_{library}, commands_{generateCommands()}{
 }
 
-void LibraryIO::start() {
+void LibraryIO::start() const {
     string input = request_input<string>();
     bool success = run_command(input);
 
@@ -52,25 +52,23 @@ bool LibraryIO::run_command(const string &input) const {
     return success;
 }
 
-void LibraryIO::add() { // TODO
-    cout << "adding..." << endl;
+void LibraryIO::add() const {
+    library_->addItem();
     cout << "Item added to library" << endl;
 }
 
 void LibraryIO::display() const {
-    cout << "displaying..." << endl;
     library_->displayAll();
     cout << "All LibraryItems displayed" << endl;
 }
 
-void LibraryIO::search() const { // TODO: display the found LibraryItem
+void LibraryIO::search() const {
     string input = request_input<string>("Search by id or title? ");
     const string allowed[2] = {"ID", "TITLE"};
-    while (!check_input(input, allowed, 2)) {
-        input = request_input<string>("Type \"ID\" or \"Title\": ");
-    }
 
-    cout << "searching..." << endl;
+    while (!check_input(input, allowed, 2)) {
+        input = request_input<string>("Type \"ID\" or \"TITLE\": ");
+    }
 
     if (input == "ID") {
         const int id = request_id();
@@ -86,7 +84,6 @@ void LibraryIO::search() const { // TODO: display the found LibraryItem
 void LibraryIO::remove() const {
     int id{};
     id = request_id();
-    cout << "removing..." << endl;
     library_->deleteItem(id);
     cout << "Library item " << id << " removed" << endl;
 }
@@ -106,14 +103,14 @@ T LibraryIO::request_input(const string& prompt) {
 }
 
 template<typename T>
-bool LibraryIO::check_input(T input, const T valid[], const int n_valid) {
+bool LibraryIO::check_input(const T input, const T valid[], const int n_valid) {
     bool bad_input = true;
 
     if (cin.good()) {
         for (int i = 0; bad_input && i < n_valid; i++) {
-            bad_input = valid[i] == input;
+            bad_input = valid[i] != input;
         }
     }
 
-    return bad_input;
+    return !bad_input;
 }

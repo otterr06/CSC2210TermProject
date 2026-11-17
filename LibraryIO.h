@@ -8,6 +8,7 @@
 #include <functional>
 #include <string>
 #include <map>
+#include <iostream>
 #include <limits>
 
 #include "Library.h"
@@ -21,23 +22,7 @@ public:
     /**
      * Starts the io loop for this LibraryIO
      */
-    void start();
-private:
-    /**
-     * whether or not the input loop should continue
-     */
-    bool should_exit {false};
-
-    /**
-     * The library being accessed in the IO loop
-     */
-    Library *library_;
-
-    /**
-     * contains a mapping of valid command-words to the command's behavior
-     */
-    const map<string, function<void()>> commands_;
-
+    void start() const;
 
     /**
      * Uses std::cin to request input from user.
@@ -47,11 +32,13 @@ private:
      */
     template<typename T>
     static T request_input(const string& prompt = "Enter a command: ");
+
     /**
      * Repeatedly requests an id from the user until a valid int is entered.
      * @return an id from user input
      */
     static int request_id();
+
     /**
      * Checks if a user input is valid
      *
@@ -62,6 +49,15 @@ private:
      */
     template<typename T>
     static bool check_input(T input, const T valid[], int n_valid);
+private:
+    /** whether or not the input loop should continue*/
+    bool should_exit {false};
+
+    /** The library being accessed in the IO loop */
+    Library *library_;
+
+    /** contains a mapping of valid command-words to the command's behavior */
+    const map<string, function<void()>> commands_;
 
     /**
      * generates a map of commands
@@ -81,7 +77,7 @@ private:
     /**
      * Add an item to the library
      */
-    void add();
+    void add() const;
 
     /**
      * Display all items in the library

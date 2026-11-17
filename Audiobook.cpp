@@ -6,14 +6,14 @@
 
 #include <iostream>
 
-Audiobook::Audiobook(int id, const std::string &title, int year, const std::string &author, int pages, int duration,
+Audiobook::Audiobook(int id, std::string &title, int year, std::string &author, int pages, int duration,
     const std::string &narrator)
-    : Book{id, year, title, author, pages}, duration{duration}, narrator{narrator} {
+    : Book{id, title, year, author, pages}, duration{duration}, narrator{narrator} {
     if (duration <= 0) {
-        throw invalid_argument("Duration must be positive.");
+        throw std::invalid_argument("Duration must be positive.");
     }
     if (narrator.empty()) {
-        throw invalid_argument("Narrator cannot be empty.");
+        throw std::invalid_argument("Narrator cannot be empty.");
     }
 }
 
