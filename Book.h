@@ -11,6 +11,7 @@ class Book : public LibraryItem {
     std::string author;
     int pages;
 public:
+    Book(int id, std::string& title, int year, std::string& author, int pages);
     void displayInfo() override;
 };
 

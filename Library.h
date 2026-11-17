@@ -10,15 +10,18 @@
 class Library {
     int count;
     int capacity;
-    LibraryItem* items[];
+    LibraryItem** items;
+
 public:
+    Library();
     void addItem();
     void displayAll();
     void searchById(int id);
     void searchByTitle(std::string title);
     void deleteItem(int id);
+    bool idExists(int id);
     ~Library();
 };
 
 
-#endif //CSC2210TERMPROJECT_LIBRARY_H
+#endif //CSC2210TERM
