@@ -54,12 +54,10 @@ bool LibraryIO::run_command(const string &input) const {
 
 void LibraryIO::add() const {
     library_->addItem();
-    cout << "Item added to library" << endl;
 }
 
 void LibraryIO::display() const {
     library_->displayAll();
-    cout << "All LibraryItems displayed" << endl;
 }
 
 void LibraryIO::search() const {
@@ -77,15 +75,12 @@ void LibraryIO::search() const {
         const string title = request_input<string>("Enter a title: ");
         library_->searchByTitle(title);
     }
-
-    cout << "Library item displayed" << endl;
 }
 
 void LibraryIO::remove() const {
     int id{};
     id = request_id();
     library_->deleteItem(id);
-    cout << "Library item " << id << " removed" << endl;
 }
 
 void LibraryIO::exit() {
