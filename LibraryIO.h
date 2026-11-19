@@ -49,6 +49,8 @@ public:
      */
     template<typename T>
     static int check_input(T input, const T valid[], int n_valid);
+
+    static void help();
 private:
     /** whether or not the input loop should continue*/
     bool should_exit {false};

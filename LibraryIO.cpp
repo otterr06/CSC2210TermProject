@@ -13,7 +13,7 @@ void LibraryIO::start() const {
 
     while ( !(should_exit || cin.eof()) ) {
         if (!success) {
-            cout << "Command not recognised." << endl;
+            cout << "Command not recognised - type \"HELP\" to see command list" << endl;
         }
 
         input = request_input<string>();
@@ -31,13 +31,18 @@ int LibraryIO::request_id() {
     return id;
 }
 
+void LibraryIO::help() {
+    cout << "LibraryIO commands: ADD, DISPLAY, SEARCH, REMOVE, EXIT, HELP" << endl;
+}
+
 map<string, function<void()>> LibraryIO::generateCommands() {
     return {
         {"ADD", [this] {add();}},
         {"DISPLAY", [this] {display();}},
         {"SEARCH", [this] {search();}},
         {"REMOVE", [this] {remove();}},
-        {"EXIT", [this] {exit();}}
+        {"EXIT", [this] {exit();}},
+        {"HELP", [] {help();}}
     };
 }
 
