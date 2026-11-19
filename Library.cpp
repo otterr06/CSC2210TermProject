@@ -47,7 +47,7 @@ void Library::addItem() {
         }
     }
 
-    cin.ignore();
+    // cin.ignore();
 
     while (true) {
         cout << "Enter Item Title: ";
