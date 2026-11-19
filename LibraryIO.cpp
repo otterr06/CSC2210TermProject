@@ -66,18 +66,18 @@ void LibraryIO::search() const {
     bool done = false;
 
     while (!done) {
-        const int c = check_input(request_input<string>("Search by id or title? "), allowed, 2);
-
-        if (c != -1) {
-            done = true;
-        }
-
-        if (c == 0) {
-            const int id = request_id();
-            library_->searchById(id);
-        } else if (c == 1) {
-            const string title = request_input<string>("Enter a title: ");
-            library_->searchByTitle(title);
+        done = true;
+        switch (check_input(request_input<string>("Search by id or title? "), allowed, 2)) {
+            case 0: {
+                const int id = request_id();
+                library_->searchById(id);
+                break;
+            } case 1: {
+                const string title = request_input<string>("Enter a title: ");
+                library_->searchByTitle(title);
+                break;
+            } default:
+                done = false;
         }
     }
 }
