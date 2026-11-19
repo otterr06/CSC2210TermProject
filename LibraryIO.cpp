@@ -61,19 +61,24 @@ void LibraryIO::display() const {
 }
 
 void LibraryIO::search() const {
-    string input = request_input<string>("Search by id or title? ");
     const string allowed[2] = {"ID", "TITLE"};
 
-    while (!check_input(input, allowed, 2)) {
-        input = request_input<string>("Type \"ID\" or \"TITLE\": ");
-    }
+    bool done = false;
 
-    if (input == "ID") {
-        const int id = request_id();
-        library_->searchById(id);
-    } else if (input == "TITLE") {
-        const string title = request_input<string>("Enter a title: ");
-        library_->searchByTitle(title);
+    while (!done) {
+        const int c = check_input(request_input<string>("Search by id or title? "), allowed, 2);
+
+        if (c != -1) {
+            done = true;
+        }
+
+        if (c == 0) {
+            const int id = request_id();
+            library_->searchById(id);
+        } else if (c == 1) {
+            const string title = request_input<string>("Enter a title: ");
+            library_->searchByTitle(title);
+        }
     }
 }
 
@@ -98,14 +103,14 @@ T LibraryIO::request_input(const string& prompt) {
 }
 
 template<typename T>
-bool LibraryIO::check_input(const T input, const T valid[], const int n_valid) {
-    bool bad_input = true;
+int LibraryIO::check_input(const T input, const T valid[], const int n_valid) {
+    int idx = -1;
 
     if (cin.good()) {
-        for (int i = 0; bad_input && i < n_valid; i++) {
-            bad_input = valid[i] != input;
+        for (int i = 0; i < n_valid && idx == -1; i++) {
+            idx = valid[i] == input ? i : -1;
         }
     }
 
-    return !bad_input;
+    return idx;
 }

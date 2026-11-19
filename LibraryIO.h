@@ -45,10 +45,10 @@ public:
      * @param input user input to be checked
      * @param valid an array of valid inputs
      * @param n_valid the number of valid inputs
-     * @return whether the input is valid
+     * @return -1 if the input is invalid, else the index of input in valid
      */
     template<typename T>
-    static bool check_input(T input, const T valid[], int n_valid);
+    static int check_input(T input, const T valid[], int n_valid);
 private:
     /** whether or not the input loop should continue*/
     bool should_exit {false};
