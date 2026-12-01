@@ -4,7 +4,13 @@
 #include <iostream>
 #include <string>
 #include "Library.h"
+
+#include "Audiobook.h"
+#include "Book.h"
+#include "LibraryIO.h"
 #include "LibraryItem.h"
+#include "Movie.h"
+#include "Textbook.h"
 
 using namespace std;
 
@@ -22,64 +28,38 @@ void Library::addItem() {
         return;
     }
 
-    int id;
-    int year;
-    string title;
+    const string types[] {"LIBRARY_ITEM", "BOOK", "MOVIE", "TEXTBOOK", "AUDIOBOOK"};
 
-    while (true) {
-        cout << "Enter Item ID: ";
+    bool done = false;
+    LibraryItem* item = nullptr;
 
-        if (!(cin >> id)) {
-            cout << "Error: ID must be a number." << endl;
-
-            cin.clear();
-            cin.ignore(1000, '\n');
-        }
-        else if (id <= 0) {
-            cout << "Error: ID must be positive." << endl;
-        }
-        else if (idExists(id)) {
-            cout << "Error: ID already exists." << endl;
-        }
-        else {
-            cin.ignore(1000, '\n');
-            break;
-        }
-    }
-
-    // cin.ignore();
-
-    while (true) {
-        cout << "Enter Item Title: ";
-
-        getline(cin, title);
-
-        if (title.empty()) {
-            cout << "Error: Title cannot be empty." << endl;
-        }
-        else {
-            break;
+    while (!done) {
+        done = true;
+        switch (LibraryIO::check_input(
+                LibraryIO::request_input<string>("What kind of library item will be added? "),
+                types, 5)) {
+            case 0: {
+                item = new LibraryItem();
+                break;
+            } case 1: {
+                item = new Book();
+                break;
+            } case 2: {
+                item = new Movie();
+                break;
+            } case 3: {
+                item = new Textbook();
+                break;
+            } case 4: {
+                item = new Audiobook();
+                break;
+            } default:
+                done = false;
+                cout << "Type \"LIBRARY_ITEM\", \"BOOK\", \"MOVIE\", \"TEXTBOOK\", or \"AUDIOBOOK\"" << endl;
         }
     }
 
-    while (true) {
-        cout << "Enter Item Year: ";
-
-        if (!(cin >> year)) {
-            cout << "Error: Year must be a number." << endl;
-
-            cin.clear();
-            cin.ignore(1000, '\n');
-        }
-        else if (year < 1000 || year > 2100) {
-            cout << "Error: Enter a valid year." << endl;
-        }
-        else {
-            break;
-        }
-    }
-
-    items[count] = new LibraryItem(id, title, year);
+    items[count] = item;
     count++;
 
     cout << "Item added successfully!" << endl;

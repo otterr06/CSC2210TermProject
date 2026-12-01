@@ -23,8 +23,10 @@ public:
      * @throws invalid_argument if ID/year/pages/edition is not positive,
      *         or title/author/subject is empty
      */
-    Textbook(int id, std::string &title, int year, std::string &author, int pages, const std::string &subject,
+    Textbook(int id, const std::string &title, int year, const std::string &author, int pages, const std::string &subject,
              int edition);
+
+    Textbook();
 
     void displayInfo() override;
 };

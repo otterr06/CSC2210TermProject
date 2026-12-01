@@ -14,7 +14,10 @@ class Movie : public LibraryItem {
     int duration; // in minutes (NOT SECONDS)
 public:
     // Constructor and destructor
-    Movie(int id, string& title, int year, string& director, int duration);
+    Movie(int id, const string& title, int year, const string& director, int duration);
+
+    Movie();
+
     ~Movie() override;
 
     // General methods

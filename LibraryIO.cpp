@@ -34,12 +34,12 @@ string LibraryIO::request_line(const string &prompt) {
     string input;
 
     cout << prompt;
-    getline(cin, input);
+    getline(cin >> ws, input);
 
     while (input.empty()) {
         cout << "Input must not be empty" << endl;
         cout << prompt;
-        getline(cin, input);
+        getline(cin >> ws, input);
     }
     return input;
 }

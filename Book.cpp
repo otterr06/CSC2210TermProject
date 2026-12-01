@@ -5,17 +5,27 @@
 #include "Book.h"
 #include <iostream>
 
+#include "LibraryIO.h"
+
 using namespace std;
 
 Book::Book(int id,
-           string& title,
+           const string& title,
            int year,
-           string& author,
+           const string& author,
            int pages)
     : LibraryItem(id, title, year),
       author(author),
       pages(pages)
 {
+}
+
+Book::Book()
+    : Book(LibraryIO::request_id(),
+    LibraryIO::request_line("Enter a title: "),
+    LibraryIO::request_input<int>("Enter a year: "),
+    LibraryIO::request_line("Enter author's name: "),
+    LibraryIO::request_input<int>("Enter number of pages: ")) {
 }
 
 void Book::displayInfo() {

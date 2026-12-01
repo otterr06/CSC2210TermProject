@@ -7,6 +7,8 @@
 #include <iostream>
 #include <stdexcept>
 #include "Movie.h"
+
+#include "LibraryIO.h"
 using namespace std;
 
 /**
@@ -19,7 +21,7 @@ using namespace std;
  * @throws invalid_argument if the ID or year is not positive,
  *         the title or director is empty, or duration is not positive
  */
-Movie::Movie(int id, string& title, int year, string& director, int duration)
+Movie::Movie(int id, const string& title, int year, const string& director, int duration)
     : LibraryItem(id, title, year),
       director(director),
       duration(duration) {
@@ -30,6 +32,13 @@ Movie::Movie(int id, string& title, int year, string& director, int duration)
         throw invalid_argument("Duration must be positive");
     }
 }
+
+Movie::Movie()
+    : Movie(LibraryIO::request_id(),
+    LibraryIO::request_line("Enter a title: "),
+    LibraryIO::request_input<int>("Enter a year: "),
+    LibraryIO::request_line("Enter director's name: "),
+    LibraryIO::request_input<int>("Enter duration: ")) {}
 
 /**
  * Destroys the movie object.

@@ -9,6 +9,8 @@
 
 #include "LibraryItem.h"
 
+#include "LibraryIO.h"
+
 using namespace std;
 
 /**
@@ -19,7 +21,7 @@ using namespace std;
  * @throws invalid_argument if ID and/or year are not positive,
  *         or title is empty
  */
-LibraryItem::LibraryItem(int id, string& title, int year)
+LibraryItem::LibraryItem(int id, const string& title, int year)
     : id(id), title(title), year(year) {
     if (id <= 0) {
         throw invalid_argument("ID must be positive.");
@@ -31,6 +33,14 @@ LibraryItem::LibraryItem(int id, string& title, int year)
         throw invalid_argument("Year must be positive.");
     }
 }
+
+/**
+ * Uses LibraryIO to create a LibraryItem
+ */
+LibraryItem::LibraryItem()
+    : LibraryItem(LibraryIO::request_id(),
+        LibraryIO::request_line("Enter a title: "),
+        LibraryIO::request_input<int>("Enter a year: ")) {}
 
 /**
  * Destroys a LibraryItem object.

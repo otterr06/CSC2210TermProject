@@ -12,7 +12,10 @@ class LibraryItem {
     std::string title;
     int year;
 public:
-    LibraryItem(int id, std::string& title, int year);
+    LibraryItem(int id, const std::string& title, int year);
+
+    LibraryItem();
+
     virtual void displayInfo();
     int getId();
     std::string getTitle();
