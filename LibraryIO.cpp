@@ -4,11 +4,10 @@
 
 #include "LibraryIO.h"
 
-LibraryIO::LibraryIO(Library *library) : library_{library}, commands_{generateCommands()}{
-}
+LibraryIO::LibraryIO(Library *library) : library_{library}, commands_{generateCommands()} {}
 
 void LibraryIO::start() const {
-    string input = request_input<string>();
+    string input = request_input<string>("Enter a command: ");
     bool success = run_command(input);
 
     while ( !(should_exit || cin.eof()) ) {
@@ -16,19 +15,33 @@ void LibraryIO::start() const {
             cout << "Command not recognised - type \"HELP\" to see command list" << endl;
         }
 
-        input = request_input<string>();
+        input = request_input<string>("Enter a command: ");
         success = run_command(input);
     }
 }
 
 int LibraryIO::request_id() {
     int id = request_input<int>("Enter an id: ");
-    while (cin.fail() && !cin.eof()) {
+    while ((cin.fail() && !cin.eof()) || id <= 0) {
         cout << "invalid id" << endl;
         cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n');
         id = request_input<int>("Enter an id: ");
     }
     return id;
+}
+
+string LibraryIO::request_line(const string &prompt) {
+    string input;
+
+    cout << prompt;
+    getline(cin, input);
+
+    while (input.empty()) {
+        cout << "Input must not be empty" << endl;
+        cout << prompt;
+        getline(cin, input);
+    }
+    return input;
 }
 
 void LibraryIO::help() {
@@ -72,17 +85,20 @@ void LibraryIO::search() const {
 
     while (!done) {
         done = true;
-        switch (check_input(request_input<string>("Search by id or title? "), allowed, 2)) {
+        switch (check_input(request_input<string>("Search by ID or TITLE? "), allowed, 2)) {
             case 0: {
                 const int id = request_id();
                 library_->searchById(id);
                 break;
             } case 1: {
-                const string title = request_input<string>("Enter a title: ");
+                // clears leftover newline from cin >> operation
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                const string title = request_line("Enter a title: ");
                 library_->searchByTitle(title);
                 break;
             } default:
                 done = false;
+                cout << "Type \"ID\" or \"TITLE\"" << endl;
         }
     }
 }

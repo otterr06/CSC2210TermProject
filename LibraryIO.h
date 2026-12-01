@@ -17,6 +17,11 @@ using namespace std;
 
 class LibraryIO {
 public:
+    /**
+     * Constructs a LibraryIO object to access an existing Library
+     *
+     * @param library The Library object to be accessed by this LibraryIO object
+     */
     explicit LibraryIO(Library *library);
 
     /**
@@ -31,13 +36,15 @@ public:
      * @return user input
      */
     template<typename T>
-    static T request_input(const string& prompt = "Enter a command: ");
+    static T request_input(const string& prompt);
 
     /**
      * Repeatedly requests an id from the user until a valid int is entered.
      * @return an id from user input
      */
     static int request_id();
+
+    static string request_line(const string& prompt);
 
     /**
      * Checks if a user input is valid
@@ -50,6 +57,9 @@ public:
     template<typename T>
     static int check_input(T input, const T valid[], int n_valid);
 
+    /**
+     * prints a message to the terminal describing the list of valid commands
+     */
     static void help();
 private:
     /** whether or not the input loop should continue*/
@@ -60,6 +70,11 @@ private:
 
     /** contains a mapping of valid command-words to the command's behavior */
     const map<string, function<void()>> commands_;
+
+    /**
+     * Ignores whitespace in the front of cin buffer
+     */
+    static void ignore_leading_whitespace();
 
     /**
      * generates a map of commands
