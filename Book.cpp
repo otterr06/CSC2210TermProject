@@ -18,6 +18,13 @@ Book::Book(int id,
       author(author),
       pages(pages)
 {
+    if (author.empty()) {
+        throw invalid_argument("Author cannot be empty.");
+    }
+
+    if (pages <= 0) {
+        throw invalid_argument("Pages must be positive.");
+    }
 }
 
 Book::Book()

@@ -28,41 +28,50 @@ void Library::addItem() {
         return;
     }
 
-    const string types[] {"LIBRARY_ITEM", "BOOK", "MOVIE", "TEXTBOOK", "AUDIOBOOK"};
+    try {
+        const string types[] {"LIBRARY_ITEM", "BOOK", "MOVIE", "TEXTBOOK", "AUDIOBOOK"};
 
-    bool done = false;
-    LibraryItem* item = nullptr;
+        bool done = false;
+        LibraryItem* item = nullptr;
 
-    while (!done) {
-        done = true;
-        switch (LibraryIO::check_input(
-                LibraryIO::request_input<string>("What kind of library item will be added? "),
-                types, 5)) {
-            case 0: {
-                item = new LibraryItem();
-                break;
-            } case 1: {
-                item = new Book();
-                break;
-            } case 2: {
-                item = new Movie();
-                break;
-            } case 3: {
-                item = new Textbook();
-                break;
-            } case 4: {
-                item = new Audiobook();
-                break;
-            } default:
-                done = false;
-                cout << "Type \"LIBRARY_ITEM\", \"BOOK\", \"MOVIE\", \"TEXTBOOK\", or \"AUDIOBOOK\"" << endl;
+        while (!done) {
+            done = true;
+            switch (LibraryIO::check_input(
+                    LibraryIO::request_input<string>("What kind of library item will be added? "),
+                    types, 5)) {
+                case 0: {
+                    item = new LibraryItem();
+                    break;
+                } case 1: {
+                    item = new Book();
+                    break;
+                } case 2: {
+                    item = new Movie();
+                    break;
+                } case 3: {
+                    item = new Textbook();
+                    break;
+                } case 4: {
+                    item = new Audiobook();
+                    break;
+                } default:
+                    done = false;
+                    cout << "Type \"LIBRARY_ITEM\", \"BOOK\", \"MOVIE\", \"TEXTBOOK\", or \"AUDIOBOOK\"" << endl;
+                    }
         }
+
+        if (idExists(item->getId())) {
+            delete item;
+            throw invalid_argument("Duplicate ID is not allowed.");
+        }
+
+        items[count] = item;
+        count++;
+
+        cout << "Item added successfully!" << endl;
+    }  catch (const invalid_argument& e) {
+        cout << "Error: " << e.what() << endl;
     }
-
-    items[count] = item;
-    count++;
-
-    cout << "Item added successfully!" << endl;
 }
 
 // Display all items
