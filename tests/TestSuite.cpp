@@ -458,7 +458,7 @@ protected:
     Library library;
 
     string addItem(int id, const string& title) {
-        string input = "LIBRARY_ITEM\n"
+        string input = "1\n"
                      + to_string(id) + "\n"
                      + title + "\n"
                      + to_string(id) + "\n";

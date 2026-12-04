@@ -29,6 +29,7 @@ void Library::addItem() {
     }
 
     try {
+        int num_types = 5;
         const string types[] {"LIBRARY_ITEM", "BOOK", "MOVIE", "TEXTBOOK", "AUDIOBOOK"};
 
         bool done = false;
@@ -36,9 +37,9 @@ void Library::addItem() {
 
         while (!done) {
             done = true;
-            switch (LibraryIO::check_input(
-                    LibraryIO::request_input<string>("What kind of library item will be added? "),
-                    types, 5)) {
+            switch (LibraryIO::request_input_from_options(
+                "What kind of library item will be added?", types, num_types)
+                    ) {
                 case 0: {
                     item = new LibraryItem();
                     break;
