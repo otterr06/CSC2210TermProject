@@ -18,5 +18,5 @@ Our program will be able to:
   <li>Search for items by ID or title</li>
   <li>Delete items from the system</li>
 </ul>
-<h1>Known limitations</h1>
+<h2>Known limitations</h2>
 All commands must be typed in UPPERCASE and the dynamic memory usage is "delicate" and might be difficult to scale out if we were to add more types of items, like comic books or vinyl records.
